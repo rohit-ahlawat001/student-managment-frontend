@@ -143,32 +143,32 @@
 }
 
 .tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 6px;
-  background: #eff2f5;
-  border-radius: 10px;
-  margin-bottom: 28px;
+  // display: grid;
+  // grid-template-columns: 1fr 1fr;
+  // gap: 6px;
+  // padding: 6px;
+  // background: #eff2f5;
+  // border-radius: 10px;
+  margin-bottom: 16px;
 }
 
 .tabs button {
-  padding: 14px;
+  padding: 0;
   border: none;
   border-radius: 8px;
   background: transparent;
   font-size: 18px;
   font-weight: 600;
   color: #6b7280;
-  cursor: pointer;
+  cursor: auto;
   font-family: inherit;
 }
 
 .tabs button.active {
-  background: #fff;
   color: var(--text);
+  background: #fff;
   font-weight: 800;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  // box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 .hint {
