@@ -1,7 +1,8 @@
 // src/app/students-list.ts
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+// import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule,Location } from '@angular/common';
+import { Component, ElementRef, inject, OnInit, signal, ViewChild, ChangeDetectorRef } from '@angular/core';
 // import { log } from 'console';.
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 
@@ -22,6 +23,7 @@ export class StudentsList implements OnInit {
   selectedStudentId: number | null = null;
   selectedStudentName:any
   showFilterModal: boolean = false;
+  filterSemester:any
     constructor(
     private router: Router,
     private activateRoute: ActivatedRoute,
@@ -87,5 +89,13 @@ openDeleteModal(data: any) {
   filterStudents(){
   console.log('Filter button clicked');
    this.showFilterModal = true;
+  }
+  applyFilter(){
+    console.log("Apply filter working");
+    
+  }
+  clearFilter(){
+    console.log("filter working");
+    
   }
 }
