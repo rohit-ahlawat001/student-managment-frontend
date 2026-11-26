@@ -5,11 +5,12 @@ import { CommonModule,Location } from '@angular/common';
 import { Component, ElementRef, inject, OnInit, signal, ViewChild, ChangeDetectorRef } from '@angular/core';
 // import { log } from 'console';.
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-students-list',
   standalone: true,
-  imports: [CommonModule,], 
+  imports: [CommonModule,FormsModule], 
   templateUrl: './students-list.html',
   styleUrl: './students-list.scss',
 })
@@ -24,6 +25,8 @@ export class StudentsList implements OnInit {
   selectedStudentName:any
   showFilterModal: boolean = false;
   filterSemester:any
+  filterName:any;
+  filterCourse: any;
     constructor(
     private router: Router,
     private activateRoute: ActivatedRoute,
