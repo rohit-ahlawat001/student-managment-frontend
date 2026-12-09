@@ -51,6 +51,9 @@ $border-color: #e9ecef;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
   margin-bottom: 24px;
+  .card--one{
+    background-color: #715bf3;
+  }
 }
 
 .hover-card{
