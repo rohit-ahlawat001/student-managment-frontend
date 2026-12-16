@@ -100,6 +100,22 @@ openDeleteModal(data: any) {
       course: this.filterCourse,
       semester: this.filterSemester,
     });
+    // Call the API endpoint to filter students
+    let url = `http://127.0.0.1:8000/student_filter`;
+    this.http.get<any[]>(url, {
+      params: {
+        name: this.filterName,
+        course: this.filterCourse,
+        semester: this.filterSemester
+      }
+    }).subscribe({
+      next: (data) => {
+        this.students = data;
+      },
+      error: (error) => {
+        console.error("There was an error!", error);
+      }
+    });
   }
   clearFilter(){
     console.log("clear filter working");
