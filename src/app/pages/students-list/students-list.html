@@ -96,16 +96,22 @@
 }
 
 <!-- filter Student Modal -->
-{{showFilterModal}}
-<div class="student-modal-wrapper" ngif="!showFilterModal">
-  <div class="top-heading">
-    <h3>Filter Students</h3>
-  </div>
-  <div class="filter-student-form">
-    <input type="text" placeholder="Enter Student Name" [(ngModel)]="filterName" />
-    <input type="text" placeholder="Enter Course" [(ngModel)]="filterCourse" />
-    <input type="text" placeholder="Enter Semester" [(ngModel)]="filterSemester" />
-    <button class="btn btn-primary" (click)="applyFilter()">Apply Filter</button>
-    <button class="btn btn-secondary" (click)="clearFilter()">Clear Filter</button>
+@if (showFilterModal) {
+<div class="student-modal-wrapper" [class.showFilter]="showFilterModal">
+  <div class="student-modal-wrapperinner">
+    <div class="top-heading">
+      <h3>Filter Students</h3>
+    </div>
+    <div class="filter-student-form">
+      <input type="text" placeholder="Enter Student ID" [(ngModel)]="filterId" />
+      <input type="text" placeholder="Enter Student Name" [(ngModel)]="filterName" />
+      <input type="text" placeholder="Enter Course" [(ngModel)]="filterCourse" />
+      <input type="text" placeholder="Enter Semester" [(ngModel)]="filterSemester" />
+      <div class="filter-buttons">
+        <button class="btn btn-primary" (click)="applyFilter()">Apply Filter</button>
+        <button class="btn btn-secondary" (click)="clearFilter()">Clear Filter</button>
+      </div>
+    </div>
   </div>
 </div>
+}
