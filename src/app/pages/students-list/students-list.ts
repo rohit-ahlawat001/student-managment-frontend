@@ -27,6 +27,7 @@ export class StudentsList implements OnInit {
   filterSemester:any
   filterName:any;
   filterCourse: any;
+  filterId:any;
     constructor(
     private router: Router,
     private activateRoute: ActivatedRoute,
@@ -94,11 +95,18 @@ openDeleteModal(data: any) {
    this.showFilterModal = true;
   }
   applyFilter(){
-    console.log("Apply filter working");
-    
+    console.log('Filter values:', {
+      name: this.filterName,
+      course: this.filterCourse,
+      semester: this.filterSemester,
+    });
   }
   clearFilter(){
-    console.log("filter working");
-    
+    console.log("clear filter working");
+     this.filterSemester= '';
+    this.filterName ='';
+    this.filterCourse = '';
+    this.filterId = '';
+    this.showFilterModal = false;
   }
 }
