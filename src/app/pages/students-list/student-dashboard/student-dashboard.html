@@ -28,31 +28,31 @@
     <div class="kpi-grid">
 
         <div class="kpi-card hover-card card--one" (click)="cehcingFin()">
-            <div class="card-icon icon-blue">👥</div>
             <div class="card-info">
                 <span class="kpi-title">Total Students</span>
                 <h3 class="kpi-value">{{ dashboardData.total_students }}</h3>
             </div>
+            <div class="card-icon icon-blue">👥</div>
         </div>
 
         <div class="kpi-card card--two">
-            <div class="card-icon icon-green">💰</div>
             <div class="card-info">
                 <span class="kpi-title">Total Fee Collected</span>
                 <h3 class="kpi-value highlight-green">
                     {{ dashboardData.total_fee_collected | currency:'INR':'symbol':'1.0-0' }}
                 </h3>
             </div>
+            <div class="card-icon icon-green">💰</div>
         </div>
 
         <div class="kpi-card card--three">
-            <div class="card-icon icon-red">⚠️</div>
             <div class="card-info">
                 <span class="kpi-title">Total Pending Fee</span>
                 <h3 class="kpi-value highlight-red">
                     {{ dashboardData.total_pending_fee | currency:'INR':'symbol':'1.0-0' }}
                 </h3>
             </div>
+            <div class="card-icon icon-red">⚠️</div>
         </div>
 
         <!-- <div class="kpi-card">
@@ -77,8 +77,8 @@
                 <h4>Course Breakdown</h4>
             </div>
             <div class="course-list">
-                @for (item of courseList(); track item.name) {
-                <div class="course-item">
+                @for (item of courseList(); track item.name; let i = $index) {
+                <div [class]="'course-item course-item-' + i">
                     <span class="course-name">{{ item.name }}</span>
                     <div class="progress-bar-container">
                         <div class="progress-bar" [style.width.%]="(item.count / dashboardData.total_students) * 100">
