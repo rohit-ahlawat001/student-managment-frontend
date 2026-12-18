@@ -1,32 +1,33 @@
 <nav class="sidenav font-sans">
     <div class="sidenav-header">
-        <img src="/student-managment-frontend/src/assets/logo.png" alt="logo">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <span class="brand-name">Campify</span>
     </div>
 
     <ul class="nav-links">
         <li>
-            <p (click)="navigateToDashboard()">
+            <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">
                 <span class="icon">📊</span>
                 <span class="label">Dashboard</span>
-            </p>
+            </a>
         </li>
         <li>
-            <p (click)="cehcingFin()">
+            <a routerLink="/student-list" routerLinkActive="active" ariaCurrentWhenActive="page">
                 <span class="icon">👥</span>
                 <span class="label">Student List</span>
-            </p>
+            </a>
         </li>
         <li>
-            <p (click)="addStudent()">
+            <a routerLink="/add-student" routerLinkActive="active" ariaCurrentWhenActive="page">
                 <span class="icon">➕</span>
                 <span class="label">Add Student</span>
-            </p>
+            </a>
         </li>
         <li>
-            <p (click)="navigateToProfile()">
+            <a routerLink="/profile" routerLinkActive="active" ariaCurrentWhenActive="page">
                 <span class="icon">👤</span>
                 <span class="label">Profile</span>
-            </p>
+            </a>
         </li>
         <li>
             <p (click)="openLogoutModal()">
