@@ -66,7 +66,7 @@ export class StudentsList implements OnInit {
         // Hide success banner automatically after 4 seconds
         setTimeout(() => {
           this.successMessage = '';
-        }, 2000);
+        },1000);
       },
       error: (error) => {
         console.error("There was an error!", error);

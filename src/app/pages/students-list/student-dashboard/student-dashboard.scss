@@ -6,9 +6,9 @@ $bg-light: #f8f9fa;
 $border-color: #e9ecef;
 
 .dashboard-wrapper {
-  padding: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
+  // padding: 24px;
+  // max-width: 1200px;
+  // margin: 0 auto;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: #333;
 }
@@ -125,7 +125,7 @@ $border-color: #e9ecef;
 /* Main Section Grid */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 
   @media (max-width: 768px) {
@@ -149,6 +149,36 @@ $border-color: #e9ecef;
       margin: 0;
       font-size: 1.1rem;
     }
+  }
+}
+
+.fee-alert-card {
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+.view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 11px;
+  background: #fff;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: #715bf3;
+    color: #715bf3;
   }
 }
 
@@ -195,19 +225,34 @@ $border-color: #e9ecef;
 
 .alert-table {
   width: 100%;
+  min-width: 650px;
   border-collapse: collapse;
   font-size: 0.9rem;
 
   th, td {
-    padding: 10px 12px;
+    padding: 11px 10px;
     text-align: left;
     border-bottom: 1px solid $border-color;
   }
 
   th {
-    background: $bg-light;
-    color: #495057;
-    font-weight: 600;
+    background: transparent;
+    color: #7784a0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  td {
+    color: #344054;
+    white-space: nowrap;
+  }
+
+  .highlight-red {
+    color: #ff4564;
+    font-weight: 700;
   }
 
   .empty {
@@ -215,6 +260,70 @@ $border-color: #e9ecef;
     color: #6c757d;
     padding: 20px;
   }
+}
+
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  strong {
+    color: #202b40;
+    font-size: 0.82rem;
+  }
+}
+
+.student-avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.avatar-0 { background: #685bf1; }
+.avatar-1 { background: #10a9e8; }
+.avatar-2 { background: #0dbb83; }
+.avatar-3 { background: #f59e0b; }
+.avatar-4 { background: #f43f5e; }
+
+.course-badge {
+  display: inline-block;
+  border-radius: 7px;
+  padding: 5px 9px;
+  background: #f0efff;
+  color: #685bf1;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.payment-status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.status-overdue {
+  background: #ffe4e9;
+  color: #f43f5e;
+}
+
+.status-due-soon {
+  background: #fff1d6;
+  color: #c76a05;
+}
+
+.status-upcoming,
+.status-no-date,
+.status-date-unavailable {
+  background: #edf2f7;
+  color: #64748b;
 }
 
 /* Loading & Error States */
@@ -244,4 +353,32 @@ $border-color: #e9ecef;
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+// progress bar css
+
+.course-item-0{
+  .progress-bar{
+    background-color: #685bf1 !important;
+  }
+}
+.course-item-1{
+  .progress-bar{
+    background-color: #28b4f2 !important;
+  }
+}
+.course-item-2{
+  .progress-bar{
+    background-color: #29cb92 !important;
+  }
+}
+.course-item-3{
+  .progress-bar{
+    background-color: #f7ac16 !important;
+  }
+}
+.course-item-4{
+  .progress-bar{
+    background-color: #f6536d !important;
+  }
 }

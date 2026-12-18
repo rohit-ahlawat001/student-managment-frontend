@@ -26,8 +26,7 @@
 
     <!-- Top KPI Metrics Cards -->
     <div class="kpi-grid">
-
-        <div class="kpi-card hover-card card--one" (click)="cehcingFin()">
+        <div class="kpi-card hover--card card--one">
             <div class="card-info">
                 <span class="kpi-title">Total Students</span>
                 <h3 class="kpi-value">{{ dashboardData.total_students }}</h3>
@@ -91,32 +90,53 @@
         </div>
 
         <!-- Pending Payments Alert List -->
-        <div class="grid-card">
+        <div class="grid-card fee-alert-card">
             <div class="card-header">
                 <h4>Immediate Fee Due Alerts</h4>
+                <button type="button" class="view-all-btn" (click)="viewAllStudents()">
+                    View all <span aria-hidden="true">→</span>
+                </button>
             </div>
 
             <div class="table-responsive">
                 <table class="alert-table">
                     <thead>
                         <tr>
-                            <th>Name</th>
+                            <th>Student</th>
                             <th>Course</th>
                             <th>Pending Fee</th>
                             <th>Due Date</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @for (student of dashboardData.recent_pending_payments; track student.id) {
+                        @for (student of dashboardData.recent_pending_payments; track student.id; let i = $index) {
                         <tr>
-                            <td><strong>{{ student.name }}</strong></td>
-                            <td>{{ student.course }} (Sem {{ student.semester }})</td>
+                            <td>
+                                <div class="student-cell">
+                                    <span [class]="'student-avatar avatar-' + (i % 5)" aria-hidden="true">
+                                        {{ getInitials(student.name) }}
+                                    </span>
+                                    <strong>{{ student.name }}</strong>
+                                </div>
+                            </td>
+                            <td><span class="course-badge">{{ student.course }} · Sem {{ student.semester }}</span></td>
                             <td class="highlight-red">{{ student.pending_fee_amount | currency:'INR' }}</td>
                             <td>{{ student.next_fee_date ? (student.next_fee_date | date:'mediumDate') : 'N/A' }}</td>
+                            <td>
+                                <span class="payment-status"
+                                    [class.status-overdue]="getDueStatus(student.next_fee_date) === 'Overdue'"
+                                    [class.status-due-soon]="getDueStatus(student.next_fee_date) === 'Due soon'"
+                                    [class.status-upcoming]="getDueStatus(student.next_fee_date) === 'Upcoming'"
+                                    [class.status-no-date]="getDueStatus(student.next_fee_date) === 'No due date'"
+                                    [class.status-date-unavailable]="getDueStatus(student.next_fee_date) === 'Date unavailable'">
+                                    {{ getDueStatus(student.next_fee_date) }}
+                                </span>
+                            </td>
                         </tr>
                         } @empty {
                         <tr>
-                            <td colspan="4" class="empty">No pending payments found!</td>
+                            <td colspan="5" class="empty">No pending payments found!</td>
                         </tr>
                         }
                     </tbody>
