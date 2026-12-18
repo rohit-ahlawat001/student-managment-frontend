@@ -9,6 +9,7 @@
   width: min(100%, 1080px);
   margin: 0 auto;
   padding: clamp(24px, 5vw, 56px);
+  padding-top: 0 !important;
 }
 
 .page-heading {
