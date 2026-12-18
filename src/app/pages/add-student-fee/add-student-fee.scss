@@ -1,5 +1,5 @@
-$primary-color: #2563eb;
-$primary-hover: #1d4ed8;
+$primary-color: #715bf3;
+$primary-hover: #715bf3;
 $bg-light: #f8fafc;
 $border-color: #e2e8f0;
 $danger-color: #ef4444;
@@ -100,7 +100,7 @@ $success-color: #10b981;
     transition: border-color 0.2s;
 
     &:focus {
-      border-color: $primary-color;
+      border-color:#715bf3 !important;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
 
@@ -143,7 +143,7 @@ $success-color: #10b981;
   transition: background 0.2s;
 
   &.btn-primary {
-    background: $primary-color;
+    background: #715bf3 !important;
     color: #fff;
 
     &:hover {
