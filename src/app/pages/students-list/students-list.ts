@@ -24,10 +24,10 @@ export class StudentsList implements OnInit {
   selectedStudentId: number | null = null;
   selectedStudentName:any
   showFilterModal: boolean = false;
-  filterSemester:any
-  filterName:any;
-  filterCourse: any;
-  filterId:any;
+  filterSemester = 0;
+  filterName = '';
+  filterCourse = '';
+  filterId = 0;
     constructor(
     private router: Router,
     private activateRoute: ActivatedRoute,
@@ -96,6 +96,7 @@ openDeleteModal(data: any) {
   }
   applyFilter(){
     console.log('Filter values:', {
+      student_id: this.filterId,
       name: this.filterName,
       course: this.filterCourse,
       semester: this.filterSemester,
@@ -104,6 +105,7 @@ openDeleteModal(data: any) {
     let url = `http://127.0.0.1:8000/student_filter`;
     this.http.get<any[]>(url, {
       params: {
+        student_id: this.filterId,
         name: this.filterName,
         course: this.filterCourse,
         semester: this.filterSemester
@@ -119,10 +121,11 @@ openDeleteModal(data: any) {
   }
   clearFilter(){
     console.log("clear filter working");
-     this.filterSemester= '';
-    this.filterName ='';
+    this.filterSemester = 0;
+    this.filterName = '';
     this.filterCourse = '';
-    this.filterId = '';
+    this.filterId = 0;
     this.showFilterModal = false;
+    this.getContactInfo();
   }
 }
