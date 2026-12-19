@@ -102,16 +102,16 @@
     <div class="top-heading">
       <h3>Filter Students</h3>
     </div>
-    <div class="filter-student-form">
-      <input type="text" placeholder="Enter Student ID" [(ngModel)]="filterId" />
-      <input type="text" placeholder="Enter Student Name" [(ngModel)]="filterName" />
-      <input type="text" placeholder="Enter Course" [(ngModel)]="filterCourse" />
-      <input type="text" placeholder="Enter Semester" [(ngModel)]="filterSemester" />
+    <form #filterForm="ngForm" class="filter-student-form" (ngSubmit)="applyFilter()">
+      <input type="number" placeholder="Enter Student ID" name="studentId" min="1" step="1" required [(ngModel)]="filterId" />
+      <input type="text" placeholder="Enter Student Name" name="studentName" required [(ngModel)]="filterName" />
+      <input type="text" placeholder="Enter Course" name="course" required [(ngModel)]="filterCourse" />
+      <input type="number" placeholder="Enter Semester" name="semester" min="1" step="1" required [(ngModel)]="filterSemester" />
       <div class="filter-buttons">
-        <button class="btn btn-primary" (click)="applyFilter()">Apply Filter</button>
-        <button class="btn btn-secondary" (click)="clearFilter()">Clear Filter</button>
+        <button class="btn btn-primary" type="submit" [disabled]="filterForm.invalid">Apply Filter</button>
+        <button class="btn btn-secondary" type="button" (click)="clearFilter()">Clear Filter</button>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 }
