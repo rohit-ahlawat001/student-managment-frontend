@@ -24,10 +24,10 @@ export class StudentsList implements OnInit {
   selectedStudentId: number | null = null;
   selectedStudentName:any
   showFilterModal: boolean = false;
-  filterSemester = 0;
+  filterSemester: number | null = null;
   filterName = '';
   filterCourse = '';
-  filterId = 0;
+  filterId: number | null = null;
     constructor(
     private router: Router,
     private activateRoute: ActivatedRoute,
@@ -37,10 +37,10 @@ export class StudentsList implements OnInit {
     this.getContactInfo();
   }
 
-  getContactInfo() {
+  getContactInfo(params: Record<string, string | number> = {}) {
     let url = `http://127.0.0.1:8000/students_list`;
     
-    this.http.get<any[]>(url).subscribe({
+    this.http.get<any[]>(url, { params }).subscribe({
       next: (data) => {
         this.students = data;
         // console.log(this.students, 'this.students');
@@ -95,36 +95,24 @@ openDeleteModal(data: any) {
    this.showFilterModal = true;
   }
   applyFilter(){
-    console.log('Filter values:', {
-      student_id: this.filterId,
-      name: this.filterName,
-      course: this.filterCourse,
-      semester: this.filterSemester,
-    });
-    // Call the API endpoint to filter students
-    let url = `http://127.0.0.1:8000/student_filter`;
-    this.http.get<any[]>(url, {
-      params: {
-        student_id: this.filterId,
-        name: this.filterName,
-        course: this.filterCourse,
-        semester: this.filterSemester
-      }
-    }).subscribe({
-      next: (data) => {
-        this.students = data;
-      },
-      error: (error) => {
-        console.error("There was an error!", error);
-      }
-    });
+    const params: Record<string, string | number> = {};
+    const name = this.filterName.trim();
+    const course = this.filterCourse.trim();
+
+    if (this.filterId !== null) params['student_id'] = this.filterId;
+    if (name) params['name'] = name;
+    if (course) params['course'] = course;
+    if (this.filterSemester !== null) params['semester'] = this.filterSemester;
+
+    this.showFilterModal = false;
+    this.getContactInfo(params);
   }
   clearFilter(){
     console.log("clear filter working");
-    this.filterSemester = 0;
+    this.filterSemester = null;
     this.filterName = '';
     this.filterCourse = '';
-    this.filterId = 0;
+    this.filterId = null;
     this.showFilterModal = false;
     this.getContactInfo();
   }
