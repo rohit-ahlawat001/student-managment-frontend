@@ -14,7 +14,7 @@ export class ProfilePage {
   readonly profile = this.auth.profile;
   readonly displayName = computed(() => {
     const { firstName, lastName } = this.profile() ?? {};
-    return [firstName, lastName].filter(Boolean).join(' ') || 'Administrator';
+    return [firstName, lastName].filter(Boolean).join(' ') || 'Rohit Kumar';
   });
   readonly initials = computed(() =>
     this.displayName()
